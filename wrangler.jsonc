@@ -8,6 +8,9 @@
 		{
 			"binding": "DB",
 			"database_name": "arctableau",
+			"database_id": "49a6d063-8ff1-4c79-9fdf-45641bbbf0b6",
+			// Keeps the VPS preview's local data where it is (local D1 is keyed by this)
+			"preview_database_id": "DB",
 		},
 	],
 	"r2_buckets": [
