@@ -4,6 +4,10 @@
 	"main": "./src/worker.ts",
 	"compatibility_date": "2026-02-24",
 	"compatibility_flags": ["nodejs_compat"],
+	"routes": [
+		{ "pattern": "arctableau.com", "custom_domain": true },
+		{ "pattern": "www.arctableau.com", "custom_domain": true },
+	],
 	"d1_databases": [
 		{
 			"binding": "DB",
@@ -31,5 +35,33 @@
 	// General maintenance cron trigger
 	"triggers": {
 		"crons": ["* * * * *"],
+	},
+	// Staging: separate worker, database, bucket and secrets.
+	// Build and deploy with CLOUDFLARE_ENV=staging (emdash-site deploy arctableau staging).
+	"env": {
+		"staging": {
+			"workers_dev": false,
+			"preview_urls": false,
+			"routes": [{ "pattern": "staging.arctableau.com", "custom_domain": true }],
+			"d1_databases": [
+				{
+					"binding": "DB",
+					"database_name": "arctableau-staging",
+					"database_id": "fed162e7-cf85-4290-8523-66a42934e285",
+				},
+			],
+			"r2_buckets": [
+				{
+					"binding": "MEDIA",
+					"bucket_name": "arctableau-staging-media",
+				},
+			],
+			"durable_objects": {
+				"bindings": [{ "name": "EMDASH_ROOMS", "class_name": "EmDashRoom" }],
+			},
+			"triggers": {
+				"crons": ["* * * * *"],
+			},
+		},
 	},
 }
